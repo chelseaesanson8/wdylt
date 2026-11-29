@@ -36,10 +36,14 @@ app can grow here too.
 
 ## Deploying
 
+The site lives at https://wdylt.app (set in `lib/site.ts`, which the
+canonical link, share previews, `robots.txt` and the sitemap use).
+
 Any Next.js host works. On Vercel, set the project's root directory to `web`
 and add `CONVEX_URL` (your production deployment URL) as an environment
 variable. Deploy the Convex functions to production with `npx convex deploy`
-from the repo root.
+from the repo root. Then add `wdylt.app` under the project's Domains and
+create the DNS records Vercel shows at your registrar.
 
 ## Where things are
 

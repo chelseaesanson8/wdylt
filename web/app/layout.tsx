@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Dela_Gothic_One, Zen_Kaku_Gothic_New } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
 
@@ -23,12 +24,17 @@ const description =
   "Write down one thing you learned each day. We'll match you with people learning the same things.";
 
 export const metadata: Metadata = {
+  // Relative URLs in metadata (canonical, share links) resolve against this.
+  metadataBase: new URL(SITE_URL),
   title: "What Did You Learn Today",
   description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: "What did you learn today?",
     description,
     type: "website",
+    url: "/",
+    siteName: "WDYLT",
   },
   icons: {
     icon: [
