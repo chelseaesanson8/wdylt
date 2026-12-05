@@ -46,11 +46,27 @@ const sampleEntries = [
   },
 ];
 
-// The "w." seal stamps; decorative, so they carry no alt text.
-function Seal({ variant }: { variant: "square-cream" | "circle" }) {
+// The "w." seal stamps; decorative, so they carry no alt text. Each comes at two
+// sizes so it stays sharp on 2x and 3x screens without 1x screens paying for it.
+// `sizes` mirrors the .seal widths in globals.css (largest case of each clamp).
+const SEAL_SIZES = {
+  "square-cream": "(max-width: 600px) 6.5rem, 12rem",
+  circle: "(max-width: 600px) 5.25rem, 9.5rem",
+};
+
+function Seal({ variant }: { variant: keyof typeof SEAL_SIZES }) {
+  const src = (w: number) => `/brand/seal-${variant}-${w}.png`;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- small static PNG
-    <img className="seal" src={`/brand/seal-${variant}.png`} alt="" width={468} height={468} />
+    <img
+      className="seal"
+      src={src(600)}
+      srcSet={`${src(300)} 300w, ${src(600)} 600w`}
+      sizes={SEAL_SIZES[variant]}
+      alt=""
+      width={600}
+      height={600}
+    />
   );
 }
 

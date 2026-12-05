@@ -108,9 +108,27 @@ ol, ul { padding: 0; list-style: none; }
 .masthead[data-scrolled="true"]::after { opacity: 1; }
 .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 4.5rem; }
 .masthead__end { display: flex; align-items: center; gap: var(--s-3); color: var(--on-block-soft); }
-.theme-toggle { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 2.75rem; padding: 0 0.875rem; border: 1.5px solid var(--on-block-soft); background: transparent; color: var(--on-block); font: 700 var(--t-label)/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
-.theme-toggle i { width: 0.75rem; height: 0.75rem; background: var(--verm); display: block; }
+/* Icon-only light/dark switch: a moon on Paper, a sun on Ink, filled in vermilion.
+   A 44px square target; the name lives in its aria-label and tooltip. */
+.theme-toggle { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1.5px solid var(--on-block-soft); background: transparent; color: var(--on-block); cursor: pointer; }
 .theme-toggle:hover { border-color: var(--on-block); }
+.theme-toggle__icon { grid-area: 1 / 1; width: 1.375rem; height: 1.375rem; overflow: visible; }
+.theme-toggle__fill { fill: var(--verm); }
+.theme-toggle__rays { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.theme-toggle__moon .theme-toggle__fill { stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+/* Which icon shows follows the same rules as the theme itself. */
+.theme-toggle__sun { display: none; }
+:root[data-theme="dark"] .theme-toggle__sun { display: block; }
+:root[data-theme="dark"] .theme-toggle__moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle__sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle__moon { display: none; }
+}
+/* The new icon turns in as the page cross-fades. */
+.theme-toggle__icon { animation: icon-in var(--spring-ms) var(--spring) both; }
+/* The first paint shows the icon still; only a press turns it. */
+.theme-toggle:not([data-pressed]) .theme-toggle__icon { animation: none; }
+@keyframes icon-in { from { opacity: 0; transform: rotate(-60deg) scale(0.6); } to { opacity: 1; transform: none; } }
 @media (max-width: 480px) { .masthead__end .label { display: none; } }
 
 /* ---------- Hero ---------- */
@@ -255,6 +273,7 @@ ol, ul { padding: 0; list-style: none; }
   .til { transition: opacity 200ms ease; }
   .typed[data-phase="question"] .til { transform: none; }
   .hero .seal { animation: fade 200ms ease both; }
+  .theme-toggle__icon { animation: fade 200ms ease both; }
   .waitlist__done { animation: fade 200ms ease both; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }

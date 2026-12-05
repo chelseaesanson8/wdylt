@@ -56,12 +56,15 @@ create the DNS records Vercel shows at your registrar.
   reduced-motion, reduced-transparency and high-contrast versions
 - `components/masthead-edge.tsx`: shows the header's soft bottom edge once
   the page scrolls under it
-- `components/theme-toggle.tsx` and `lib/theme.ts`: the Paper/Ink toggle;
-  `app/layout.tsx` applies a stored choice before the page draws
+- `components/theme-toggle.tsx` and `lib/theme.ts`: the Paper/Ink (light/dark)
+  toggle, a sun/moon icon button; `app/layout.tsx` applies a stored choice
+  before the page draws
 - `components/typed-hero.tsx`: the typed headline and sample learnings
 - `components/stack-demo.tsx`: the streak shown as a stack of books
 - `components/wordmark.tsx`: the Signature logo, inline so it takes the text
-  colour; the same outlines are in `public/brand/`, with the "w." seal stamps.
+  colour; the same outlines are in `public/brand/`, with the "w." seal stamps
+  (300px and 600px each, served by `srcset` so they stay sharp on retina
+  screens; drawn by `seal_hires.py` in the design explorations source folder).
   The favicon files (`favicon.ico`, `favicon.svg`, `favicon-paper.svg`,
   `apple-touch-icon.png`) sit in `public/`
 - `components/waitlist-form.tsx` and `app/actions.ts`: the sign-up form and
